@@ -1,0 +1,103 @@
+:root{
+  --bg-dark:#03101a;
+  --panel:#07131a;
+  --accent-cyan:#08eaf6;
+  --accent-green:#35ff6b;
+  --muted:#98a7b3;
+  --glass: rgba(255,255,255,0.04);
+  --radius:14px;
+  --fw-heading:800;
+  --fw-medium:600;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  height:100%;
+  background: radial-gradient(ellipse at 20% 10%, rgba(3,16,26,0.6), transparent 20%),
+              radial-gradient(ellipse at 80% 90%, rgba(6,20,30,0.5), transparent 20%),
+              var(--bg-dark);
+  color:#e6f0f6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* container */
+.container{max-width:1100px;margin:0 auto;padding:28px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:40px 0}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image: url("midia/fundo.png");
+  background-size:cover;background-position:center;
+  filter: blur(2px) brightness(.6);
+  transform: scale(1.02);
+  z-index:0;
+}
+.hero-inner{position:relative;display:flex;gap:24px;align-items:center;z-index:2}
+.hero-left{flex:1;max-width:640px}
+.hero-right{flex:0 0 360px;text-align:right}
+.logo{width:320px;max-width:100%;display:block;margin-bottom:6px;filter:drop-shadow(0 10px 30px rgba(0,255,200,0.08))}
+
+.tagline{color:var(--accent-cyan);font-weight:600;margin:6px 0 18px}
+.lead{font-size:1.05rem;color:#d6eef3;margin-bottom:20px;max-width:520px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;text-decoration:none;border:1px solid rgba(255,255,255,0.06);font-weight:600}
+.btn .fa-whatsapp{font-size:1.05rem}
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent-cyan) 0%, #4ef0b1 100%);
+  color:#042329;border:none;box-shadow:0 10px 30px rgba(5,250,230,0.06);
+}
+.btn-ghost{background:transparent;color:#cfeff6;border:1px solid rgba(255,255,255,0.06)}
+.btn.large{padding:16px 26px;font-size:1.05rem}
+
+/* quick contact */
+.contact-quick{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.contact-quick li{display:flex;align-items:center;gap:10px;font-size:0.95rem}
+.contact-quick a{color:inherit;text-decoration:none}
+
+/* astronaut image */
+.astronaut{width:360px;max-width:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.7));transform:translateY(-8%)}
+
+/* Sections */
+.section{padding:70px 0}
+.section-title{font-size:1.9rem;font-weight:800;text-align:center;margin-bottom:26px;color:#eafcff}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1100px;margin:0 auto}
+.service{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:20px;text-align:center;box-shadow:0 8px 30px rgba(2,10,15,0.5)}
+.service h3{margin:10px 0 6px;font-size:1.05rem}
+.service p{color:var(--muted);font-size:0.95rem}
+.icon{font-size:28px;color:var(--accent-cyan)}
+
+/* products */
+.products-grid{display:flex;gap:20px;justify-content:center}
+.product{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;width:230px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+.product img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.product h4{margin-bottom:6px}
+.price{color:var(--muted);font-weight:600}
+
+/* section dark */
+.section-dark{background:linear-gradient(180deg, rgba(2,10,18,0.25), rgba(0,0,0,0.4));padding:60px 0}
+
+/* footer */
+.site-footer{padding:28px 0;background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.6));border-top:1px solid rgba(255,255,255,0.03)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+.footer-left p{color:var(--muted)}
+.footer-right .social{color:var(--muted);margin-left:12px;text-decoration:none;font-size:1.2rem}
+
+/* responsive */
+@media (max-width:1000px){
+  .hero-inner{flex-direction:column-reverse;text-align:center}
+  .hero-right{order:1}
+  .hero-left{order:2}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:640px){
+  .services-grid{grid-template-columns:1fr}
+  .products-grid{flex-direction:column;align-items:center}
+  .footer-inner{flex-direction:column;gap:10px}
+}
